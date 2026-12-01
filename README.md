@@ -6,6 +6,8 @@ LeapVideo 用于观看包含前、后、左、右四路画面的本地录像，�
 
 当前版本：**1.5.1** · 最低系统：**Android 8.0 / API 26**
 
+**下载安装：** [GitHub Releases 最新版本](https://github.com/stephenwang1011/leapvideo/releases/latest) → Assets → `LeapVideo-版本号-release.apk`。
+
 ## 功能
 
 - **本地播放**：支持 `.mp4` 和 Annex-B 格式的 `.h264`、`.264`、`.avc` 裸码流。
@@ -79,6 +81,28 @@ Windows PowerShell 构建签名 Release：
 ```
 
 调试包使用 `com.leapvideo.player.debug`，可与正式包并存。Gradle 首次构建需要下载依赖。
+
+## GitHub Actions 自动发布
+
+[Build and publish APK](https://github.com/stephenwang1011/leapvideo/actions/workflows/release.yml) 会安装 JDK 17 和 Android SDK 35，执行 Release 构建、Lint、签名校验，生成 APK 与 `SHA256SUMS.txt`，上传至 GitHub Release。Actions 页面也保留 30 天构建产物。
+
+发布前在 `app/build.gradle` 更新 `versionCode` 和 `versionName`，提交并推送，然后创建对应版本标签：
+
+```bash
+git tag v1.5.2
+git push origin v1.5.2
+```
+
+标签必须等于 `v` 加 APK 的 `versionName`。也可在 Actions 页面选择 **Run workflow** 手动构建并发布当前版本。已有 Release 不会被覆盖；修订发布请递增版本。手动运行遇到已有同名标签时，要求其指向当前构建提交。
+
+仓库的 **Settings → Secrets and variables → Actions** 需要配置以下签名 Secrets（Fork 或迁移仓库时需重新配置）：
+
+| Secret | 内容 |
+| --- | --- |
+| `ANDROID_KEYSTORE_BASE64` | `.local/release.jks` 文件的 Base64 编码 |
+| `ANDROID_SIGNING_PROPERTIES_BASE64` | `.local/signing.properties` 文件的 Base64 编码，其中 `storeFile=.local/release.jks` |
+
+两个文件必须来自同一套签名配置，才能与已有安装包覆盖升级。工作流使用自动提供的 `GITHUB_TOKEN` 创建 Release，无需额外发布 Token。
 
 ## 代码结构
 
