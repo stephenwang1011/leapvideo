@@ -126,9 +126,12 @@ jobs:
           if [ -n "$remote" ]; then
             git fetch origin "refs/tags/$TAG:refs/tags/$TAG"
             test "$(git rev-list -n 1 "$TAG")" = "$(git rev-parse HEAD)"
+            gh release create "$TAG" "$APK" dist/SHA256SUMS.txt \
+              --verify-tag --title "LeapVideo $TAG" --generate-notes
+          else
+            gh release create "$TAG" "$APK" dist/SHA256SUMS.txt \
+              --target "$(git rev-parse HEAD)" --title "LeapVideo $TAG" --generate-notes
           fi
-          gh release create "$TAG" "$APK" dist/SHA256SUMS.txt \
-            --target "$(git rev-parse HEAD)" --title "LeapVideo $TAG" --generate-notes
 
       - name: Remove signing material
         if: always()
