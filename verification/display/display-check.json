@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "device": "emulator-5580",
+  "view_fov": 120,
+  "source_scanline_span_px": 576.0,
+  "reference_viewport_px": [
+    1138,
+    910
+  ],
+  "raw_bypasses_enhancement": true,
+  "raw_source_luma_mean_absolute_error": 1.208544506120306,
+  "raw_to_source_gradient_ratio": 0.9987113317378823,
+  "note": "Source/render comparison uses equal-sized raw frames. Framing changes reduce enlargement; they do not recover missing detail."
+}

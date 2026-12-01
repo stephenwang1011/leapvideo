@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "device": "emulator-5580/API31",
+  "checks": [
+    "Drive clips newest first; unrelated and empty files excluded",
+    "Filename and parent-folder dates grouped",
+    "Date filter selects one drive day",
+    "Sentinel category isolated and newest first",
+    "Folder grant and selected category survive process restart",
+    "Library controls fit 2560x1600",
+    "Library controls fit 1440x2400",
+    "Library controls fit 3200x1440",
+    "Selected SAF recording imports and finishes playback",
+    "Selected recording produces nonblank decoded pixels",
+    "Cancel directory picker after playback completion preserves library without decoder error",
+    "Car mode opens recording library on launch"
+  ],
+  "limits": [
+    "Synthetic MP4 fixtures in actual SAF provider; no physical vehicle storage attached"
+  ]
+}

@@ -1,0 +1,25 @@
+LeapVideo third-party components
+
+Real-ESRGAN SRVGGNetCompact weights
+Copyright (c) 2021, Xintao Wang
+https://github.com/xinntao/Real-ESRGAN
+License: BSD 3-Clause (Real-ESRGAN-BSD.txt)
+realesr-general-x4v3 and realesr-general-wdn-x4v3 weights blended 0.72/0.28,
+converted to FP16 for the application's OpenGL ES implementation.
+
+mp4parser muxer/isoparser 1.9.56
+Copyright Sebastian Annies and mp4parser contributors
+https://github.com/sannies/mp4parser/tree/mp4parser-project-1.9.56
+License: Apache License 2.0 (APACHE-2.0.txt)
+The app sets the AVC visual sample entry dimensions after parsing the SPS.
+
+SLF4J API and Android binding
+Copyright QOS.ch and SLF4J contributors
+https://www.slf4j.org/
+License: MIT (SLF4J-MIT.txt)
+
+AspectJ runtime 1.9.7
+Copyright Eclipse Foundation, contributors, and others
+https://github.com/eclipse-aspectj/aspectj/tree/V1_9_7
+License: Eclipse Public License 2.0 (EPL-2.0.txt)
+Corresponding source is available at the source URL above.

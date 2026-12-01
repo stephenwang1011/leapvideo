@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "device": "emulator-5580",
+  "checks": [
+    "Cached video opens and pauses",
+    "Tablet overview renders nonblank video",
+    "Tap quadrant 1, enlarge, return to overview",
+    "Tap quadrant 2, enlarge, return to overview",
+    "Tap quadrant 3, enlarge, return to overview",
+    "Tap quadrant 4, enlarge, return to overview",
+    "Raw and corrected views visibly differ on the same paused frame",
+    "Seek to midpoint of the 02:57 clip",
+    "Resume and pause after seeking",
+    "Drag changes the rectified viewing direction",
+    "Calibration dialog opens and current lens resets",
+    "Phone portrait controls and video fit at 1080x2400 / 420 dpi",
+    "Phone landscape rotation retains nonblank video"
+  ],
+  "limits": [
+    "Emulator/API 31; physical tablet performance not measured",
+    "Pinch gesture not injected by this test"
+  ]
+}

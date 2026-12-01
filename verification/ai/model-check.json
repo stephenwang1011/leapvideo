@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "source": "https://github.com/Saafke/FSRCNN_Tensorflow/blob/master/models/FSRCNN_x2.pb",
+  "license": "Apache-2.0",
+  "model": "FSRCNN x2 (luminance)",
+  "source_sha256": "366b33f0084c7b3f2bf6724f0a2c77bca94fcec9d7b6d72389d330073b380d5c",
+  "onnx_sha256": "02982b5c1bab1ca40d7120b7bfc1421aa6a3564a5b61cec64a0f2125c37da4f1",
+  "converted_vs_opencv_max_abs_error": 5.543231964111328e-06,
+  "tile_interior_max_abs_error": 0.0,
+  "note": "Model conversion uses synthetic input only. Video enhancement runs on Android."
+}

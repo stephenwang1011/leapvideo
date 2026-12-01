@@ -1,0 +1,15 @@
+{
+  "device": "adb-62ca3806-K5j6de._adb-tls-connect._tcp",
+  "launch": "Starting: Intent { cmp=com.leapvideo.player/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: com.leapvideo.player/.MainActivity\r\nTotalTime: 98\r\nWaitTime: 100\r\nComplete\r\n",
+  "sample_seconds": 12.562000000150874,
+  "ui_times_after_sample": [
+    "00:13",
+    "02:57"
+  ],
+  "play_and_pause_passed": true,
+  "layer": "de1b58d SurfaceView[com.leapvideo.player/com.leapvideo.player.MainActivity](BLAST)#9924",
+  "presentation_timestamps": 308,
+  "observed_presentation_fps": 25.164849329392652,
+  "p95_present_interval_ms": 49.931042,
+  "limit": "Short single-device sample. No sustained thermal or vehicle-tablet performance claim; missing SurfaceFlinger timestamps mean FPS is unmeasured."
+}

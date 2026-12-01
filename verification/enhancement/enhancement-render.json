@@ -1,0 +1,44 @@
+{
+  "passed": true,
+  "device": "emulator-5580",
+  "comparisons": [
+    {
+      "direction": "前方",
+      "mean_absolute_rgb_delta": [
+        1.4419767680921052,
+        1.4397489491959063,
+        1.4428562454312865
+      ],
+      "rendered": true
+    },
+    {
+      "direction": "后方",
+      "mean_absolute_rgb_delta": [
+        1.1841431377923977,
+        1.174625365497076,
+        1.1778314601608186
+      ],
+      "rendered": true
+    },
+    {
+      "direction": "左侧",
+      "mean_absolute_rgb_delta": [
+        1.3016413103070175,
+        1.2898351836622808,
+        1.2950166758040935
+      ],
+      "rendered": true
+    },
+    {
+      "direction": "右侧",
+      "mean_absolute_rgb_delta": [
+        1.242370819627193,
+        1.221185124269006,
+        1.2063665021929824
+      ],
+      "rendered": true
+    }
+  ],
+  "settings_persist": true,
+  "note": "Pixel differences confirm rendering changes, not recovery of missing source detail. Persistence assertion normalizes Android accessibility whitespace."
+}

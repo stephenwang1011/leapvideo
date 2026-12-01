@@ -1,0 +1,80 @@
+{
+  "passed": true,
+  "androidSdk": 37,
+  "device": "2410DPN6CC",
+  "sourceSha256": "8e34c1940f0bf682bb7d9800636cd0141b48f12e25616d4f8ecdb26f384ba24e",
+  "sourceUnchanged": true,
+  "cameras": [
+    {
+      "lens": 0,
+      "cpuMs": 313,
+      "automaticMs": 13118,
+      "automaticMode": "自动加速",
+      "meanRgbChangeFromBilinear": 0.9870598687065972,
+      "cpuAutomaticMeanError": 9.26830150462963E-6
+    },
+    {
+      "lens": 1,
+      "cpuMs": 266,
+      "automaticMs": 5773,
+      "automaticMode": "自动加速",
+      "meanRgbChangeFromBilinear": 1.2345383255570024,
+      "cpuAutomaticMeanError": 5.651403356481481E-6
+    },
+    {
+      "lens": 2,
+      "cpuMs": 269,
+      "automaticMs": 122861,
+      "automaticMode": "自动加速",
+      "meanRgbChangeFromBilinear": 1.1137500904224538,
+      "cpuAutomaticMeanError": 8.251048900462963E-6
+    },
+    {
+      "lens": 3,
+      "cpuMs": 226,
+      "automaticMs": 5644,
+      "automaticMode": "自动加速",
+      "meanRgbChangeFromBilinear": 1.067793556495949,
+      "cpuAutomaticMeanError": 8.92921730324074E-6
+    }
+  ],
+  "videoChecks": [
+    {
+      "lens": 0,
+      "frames": 3,
+      "startMs": 0,
+      "endMs": 120,
+      "width": 1920,
+      "height": 1536,
+      "elapsedMs": 113601
+    },
+    {
+      "lens": 1,
+      "frames": 3,
+      "startMs": 0,
+      "endMs": 120,
+      "width": 1920,
+      "height": 1536,
+      "elapsedMs": 17030
+    },
+    {
+      "lens": 2,
+      "frames": 3,
+      "startMs": 0,
+      "endMs": 120,
+      "width": 1920,
+      "height": 1536,
+      "elapsedMs": 23937
+    },
+    {
+      "lens": 3,
+      "frames": 3,
+      "startMs": 0,
+      "endMs": 120,
+      "width": 1920,
+      "height": 1536,
+      "elapsedMs": 27360
+    }
+  ],
+  "limits": "No real-time AI or plate-recognition claim. No physical vehicle tablet tested."
+}

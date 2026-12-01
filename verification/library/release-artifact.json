@@ -1,0 +1,10 @@
+{
+  "version": "1.2.0",
+  "versionCode": 9,
+  "file": "dist/LeapVideo-1.2.0-release.apk",
+  "bytes": 370847,
+  "sha256": "00D3379EBAF7EE101549714656ED7AEAE7C1976D09229581232CCFE232C6B564",
+  "signatureVerified": true,
+  "phoneInstall": "Success",
+  "physicalVehicleTested": false
+}

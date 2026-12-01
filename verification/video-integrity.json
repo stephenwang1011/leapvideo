@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "source": {
+    "width": 1920,
+    "height": 1536,
+    "rate": "25",
+    "duration_seconds": null,
+    "frames": 4425,
+    "decoded_yuv_sha256": "69259d3dcee516a22dd293f7af81ab5820d243304f2750a949fe5271a62879d3"
+  },
+  "remuxed": {
+    "width": 1920,
+    "height": 1536,
+    "rate": "25",
+    "duration_seconds": 177.0,
+    "frames": 4425,
+    "decoded_yuv_sha256": "69259d3dcee516a22dd293f7af81ab5820d243304f2750a949fe5271a62879d3"
+  },
+  "conclusion": "All 4425 decoded YUV frames are identical; 1920x1536 retained; duration 177 seconds."
+}

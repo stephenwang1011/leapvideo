@@ -1,0 +1,23 @@
+{
+  "input_tile": [
+    960,
+    768
+  ],
+  "output": [
+    1440,
+    1152
+  ],
+  "pre_ai_input": [
+    360,
+    288
+  ],
+  "projection": "Panini 0.45, horizontal FOV 120, zero viewing rotation",
+  "crop": [
+    330,
+    220,
+    1100,
+    650
+  ],
+  "mean_absolute_difference": 7.951231249370784,
+  "limit": "CPU interpolation experiment isolates resizing. Does not establish GPU parity, lens calibration, or a quality score."
+}

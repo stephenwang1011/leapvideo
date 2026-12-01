@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "strengths": [
+    0,
+    100,
+    45
+  ],
+  "zero_to_max_mean_absolute_rgb_delta": [
+    0.874688740079365,
+    0.8730375744047619,
+    0.8772650049603175
+  ],
+  "final_strength": 45,
+  "limit": "Rendering/control check; not a recovered-detail metric."
+}

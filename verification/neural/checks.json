@@ -1,0 +1,14 @@
+{
+  "checks": [
+    {
+      "view": "四目总览",
+      "mean_absolute_rgb_difference": 15.79169395155612
+    },
+    {
+      "view": "放大右侧",
+      "mean_absolute_rgb_difference": 7.543087901351922
+    }
+  ],
+  "resume_pause": true,
+  "limit": "Pixel changes show activation, not restored source detail or proven quality gain."
+}

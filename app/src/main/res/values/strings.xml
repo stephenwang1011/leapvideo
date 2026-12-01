@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="paused_ai">暂停 AI 画质增强</string>
+    <string name="video_metadata">%1$s  ·  %2$d×%3$d  ·  单目 %4$d×%5$d%6$s</string>
+    <string name="video_fps">\u0020 ·  %1$d fps</string>
+    <string name="lens_parameter">%1$s  %2$.1f%3$s</string>
+    <string name="library_count">%1$s  %2$d</string>
+</resources>

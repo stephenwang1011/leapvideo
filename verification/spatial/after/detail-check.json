@@ -1,0 +1,61 @@
+{
+  "passed": true,
+  "device": "emulator-5580",
+  "frame": "00:00",
+  "comparisons": [
+    {
+      "direction": "前方",
+      "size": [
+        1138,
+        910
+      ],
+      "rendered": true,
+      "mean_absolute_rgb_change": [
+        0.766106915931169,
+        0.7652223874543734,
+        0.7645840978002665
+      ]
+    },
+    {
+      "direction": "后方",
+      "size": [
+        1138,
+        910
+      ],
+      "rendered": true,
+      "mean_absolute_rgb_change": [
+        0.8424332258251415,
+        0.8425606906274744,
+        0.8431004847525059
+      ]
+    },
+    {
+      "direction": "左侧",
+      "size": [
+        1138,
+        910
+      ],
+      "rendered": true,
+      "mean_absolute_rgb_change": [
+        1.092184090075127,
+        1.0915902199733483,
+        1.0890843778365746
+      ]
+    },
+    {
+      "direction": "右侧",
+      "size": [
+        1138,
+        910
+      ],
+      "rendered": true,
+      "mean_absolute_rgb_change": [
+        0.8781919310917553,
+        0.8784246509202572,
+        0.8716168717047452
+      ]
+    }
+  ],
+  "raw_mode_unchanged_below_badge": true,
+  "limit": "Pixel differences confirm shader changes, not recovered details or plate accuracy."
+}

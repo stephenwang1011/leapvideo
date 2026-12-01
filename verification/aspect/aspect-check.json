@@ -1,0 +1,171 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "screen": "3200x1440",
+      "dpi": 560,
+      "view": "grid",
+      "stage": [
+        3200,
+        800
+      ],
+      "visible_band_width": 998,
+      "expected_fit_width": 1000.0
+    },
+    {
+      "screen": "3200x1440",
+      "dpi": 560,
+      "view": "front",
+      "stage": [
+        3200,
+        800
+      ],
+      "visible_band_width": 998,
+      "expected_fit_width": 1000.0
+    },
+    {
+      "screen": "3200x1440",
+      "dpi": 560,
+      "view": "rear",
+      "stage": [
+        3200,
+        800
+      ],
+      "visible_band_width": 998,
+      "expected_fit_width": 1000.0
+    },
+    {
+      "screen": "3200x1440",
+      "dpi": 560,
+      "view": "left",
+      "stage": [
+        3200,
+        800
+      ],
+      "visible_band_width": 998,
+      "expected_fit_width": 1000.0
+    },
+    {
+      "screen": "3200x1440",
+      "dpi": 560,
+      "view": "right",
+      "stage": [
+        3200,
+        800
+      ],
+      "visible_band_width": 998,
+      "expected_fit_width": 1000.0
+    },
+    {
+      "screen": "2560x1600",
+      "dpi": 320,
+      "view": "grid",
+      "stage": [
+        2560,
+        1224
+      ],
+      "visible_band_width": 1528,
+      "expected_fit_width": 1530.0
+    },
+    {
+      "screen": "2560x1600",
+      "dpi": 320,
+      "view": "front",
+      "stage": [
+        2560,
+        1224
+      ],
+      "visible_band_width": 1528,
+      "expected_fit_width": 1530.0
+    },
+    {
+      "screen": "2560x1600",
+      "dpi": 320,
+      "view": "rear",
+      "stage": [
+        2560,
+        1224
+      ],
+      "visible_band_width": 1528,
+      "expected_fit_width": 1530.0
+    },
+    {
+      "screen": "2560x1600",
+      "dpi": 320,
+      "view": "left",
+      "stage": [
+        2560,
+        1224
+      ],
+      "visible_band_width": 1528,
+      "expected_fit_width": 1530.0
+    },
+    {
+      "screen": "2560x1600",
+      "dpi": 320,
+      "view": "right",
+      "stage": [
+        2560,
+        1224
+      ],
+      "visible_band_width": 1528,
+      "expected_fit_width": 1530.0
+    },
+    {
+      "screen": "1440x2400",
+      "dpi": 560,
+      "view": "grid",
+      "stage": [
+        1440,
+        1760
+      ],
+      "visible_band_width": 1438,
+      "expected_fit_width": 1440
+    },
+    {
+      "screen": "1440x2400",
+      "dpi": 560,
+      "view": "front",
+      "stage": [
+        1440,
+        1760
+      ],
+      "visible_band_width": 1438,
+      "expected_fit_width": 1440
+    },
+    {
+      "screen": "1440x2400",
+      "dpi": 560,
+      "view": "rear",
+      "stage": [
+        1440,
+        1760
+      ],
+      "visible_band_width": 1438,
+      "expected_fit_width": 1440
+    },
+    {
+      "screen": "1440x2400",
+      "dpi": 560,
+      "view": "left",
+      "stage": [
+        1440,
+        1760
+      ],
+      "visible_band_width": 1438,
+      "expected_fit_width": 1440
+    },
+    {
+      "screen": "1440x2400",
+      "dpi": 560,
+      "view": "right",
+      "stage": [
+        1440,
+        1760
+      ],
+      "visible_band_width": 1438,
+      "expected_fit_width": 1440
+    }
+  ],
+  "limit": "Emulator geometry checks, not physical vehicle-tablet performance."
+}
