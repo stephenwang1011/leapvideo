@@ -185,8 +185,11 @@ final class FisheyeView extends GLSurfaceView implements GLSurfaceView.Renderer 
         int activeProgram = useCache ? program2d : programOes;
         clearScreen();
         float panini = paniniFactor(projectionMode);
-        float gain = preserveDetail ? 0f : clamp(detailStrength, 0, 1);
-        float clarity = !preserveDetail && enhanced && clarityEnabled ? 1f : 0f;
+        // In preserveDetail mode, keep overview pure 1:1 direct sampling and apply strictly bounded
+        // zero-halo edge tightening only when a single camera is enlarged.
+        boolean postAllowed = enhanced && (!preserveDetail || selected >= 0);
+        float gain = postAllowed ? clamp(detailStrength, 0, 1) : 0f;
+        float clarity = postAllowed && clarityEnabled ? 1f : 0f;
         boolean ai = paused && aiEnabled && enhanced && useCache && !neuralFailed;
         if(ai && neural==null) {
             try {
@@ -232,7 +235,12 @@ final class FisheyeView extends GLSurfaceView implements GLSurfaceView.Renderer 
                 GLES20.glViewport(x, y, w, h);
             }
             drawProjection(activeProgram,useCache,cachedTex,i,sw,sh,texW,texH,rect,panini,enhanced,post ? 0 : gain);
-            if (post) detailPass.finish(x, y, w, h, enhanced ? gain : 0f, clarity, vertices);
+            if (post) {
+                Lens lens = lenses[i];
+                float sourceSpan = Math.max(1f, (lens.viewFov / Math.max(1f, lens.lensFov)) * (sw * .5f));
+                float mag = w / sourceSpan;
+                detailPass.finish(x, y, w, h, mag, gain, clarity, vertices);
+            }
         }
         if(ai && neural.busy()) {
             try { neural.step(); postDelayed(this::requestRender,16); }

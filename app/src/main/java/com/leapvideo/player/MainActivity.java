@@ -19,6 +19,8 @@ import java.util.concurrent.*;
 public final class MainActivity extends Activity implements FisheyeView.Listener {
     private static final int ACCENT = Color.rgb(82,215,175), BG = Color.rgb(20,23,26);
     private static final String[] LENS_NAMES = {"前方", "后方", "左侧", "右侧"};
+    private static final float[] SPEED_VALUES = {.5f, .75f, 1f, 1.25f, 1.5f, 2f};
+    private String[] speedLabels;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final ExecutorService importer = Executors.newSingleThreadExecutor();
     private final ExecutorService srExecutor = Executors.newSingleThreadExecutor();
@@ -35,9 +37,10 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
     private volatile String pendingStatus = "";
     private boolean ready, loading, seeking, foreground, resumeOnForeground, destroyed, rawVideo;
     private boolean autoPlayOnPrepare = true;
-    private int fps = 25, importedFps = 25, resumePosition;
+    private int fps = 25, importedFps = 25, resumePosition, speedIndex = 2;
+    private float appliedSpeed = 1f;
     private LinearLayout root;
-    private TextView fileLabel, timeCurrent, timeTotal, status;
+    private TextView fileLabel, timeCurrent, timeTotal, status, speedButton;
     private ImageButton playButton, openButton, settingsButton, gridButton;
     private ImageButton orientationButton;
     private TextView title;
@@ -52,10 +55,13 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
         prefs = getSharedPreferences("player", MODE_PRIVATE);
+        speedLabels = getResources().getStringArray(R.array.speed_labels);
+        speedIndex = speedIndexFor(prefs.getFloat("playbackSpeed", 1f));
         fps = prefs.getInt("fps", 25);
         if(state!=null) autoPlayOnPrepare=state.getBoolean("playWhenReady",true);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
         buildUi();
+        updateSpeedButton();
         for (int i=0;i<4;i++) video.lenses[i].load(prefs, i);
         video.detailEnabled = prefs.getBoolean("detailEnabled",true);
         video.clarityEnabled = prefs.getBoolean("clarityEnabled",true);
@@ -149,7 +155,15 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
         timeline=new SeekBar(this); timeline.setMax(1000); timeline.setEnabled(false);
         transport.addView(timeline,new LinearLayout.LayoutParams(0,dp(44),1));
         timeTotal=text("00:00",12,0xFFABB5BD); timeTotal.setGravity(Gravity.CENTER);
-        transport.addView(timeTotal,new LinearLayout.LayoutParams(dp(46),dp(44)));
+        transport.addView(timeTotal,new LinearLayout.LayoutParams(dp(44),dp(44)));
+        speedButton=text(speedLabels[speedIndex],13,Color.WHITE);
+        speedButton.setGravity(Gravity.CENTER); speedButton.setTypeface(null,Typeface.BOLD);
+        speedButton.setContentDescription("播放倍速"); speedButton.setTooltipText("播放倍速");
+        android.util.TypedValue speedBg=new android.util.TypedValue();
+        getTheme().resolveAttribute(android.R.attr.selectableItemBackgroundBorderless,speedBg,true);
+        speedButton.setBackgroundResource(speedBg.resourceId);
+        speedButton.setOnClickListener(this::speedMenu);
+        transport.addView(speedButton,new LinearLayout.LayoutParams(dp(48),dp(44)));
         root.addView(transport);
         timeline.setOnSeekBarChangeListener(new SeekBar.OnSeekBarChangeListener() {
             boolean wasPlaying;
@@ -166,7 +180,7 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
                 if(ready) {
                     video.notifySeek();
                     player.seekTo(player.getDuration()*(long)bar.getProgress()/1000,MediaPlayer.SEEK_CLOSEST);
-                    if(wasPlaying) player.start();
+                    if(wasPlaying) startPlayback();
                 }
                 updatePlayButton();
             }
@@ -187,7 +201,7 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
     private void arrangeUi() {
         boolean landscape=getResources().getConfiguration().orientation==Configuration.ORIENTATION_LANDSCAPE;
         for(View view:new View[]{title,gridButton,modeButton,orientationButton,settingsButton,openButton,
-                fileLabel,playButton,timeCurrent,timeline,timeTotal}) detach(view);
+                fileLabel,playButton,timeCurrent,timeline,timeTotal,speedButton}) detach(view);
         for(View view:lensButtons) detach(view);
         // Keep the video surface attached across rotation so playback and the GL context survive.
         for(int i=root.getChildCount()-1;i>=0;i--) if(root.getChildAt(i)!=stage) root.removeViewAt(i);
@@ -200,7 +214,7 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
             panel.setPadding(dp(8),dp(4),dp(8),dp(4)); scroll.addView(panel);
             panel.addView(title,new LinearLayout.LayoutParams(-1,dp(28)));
             fileLabel.setPadding(0,0,0,0); panel.addView(fileLabel,new LinearLayout.LayoutParams(-1,dp(24)));
-            View[] tools={gridButton,modeButton,orientationButton,settingsButton,openButton};
+            View[] tools={gridButton,modeButton,orientationButton,settingsButton,openButton,speedButton};
             for(int i=0;i<2;i++) {
                 LinearLayout line=row(); panel.addView(line);
                 for(int j=0;j<3;j++) {
@@ -230,11 +244,12 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
             fileLabel.setPadding(dp(16),0,dp(16),0); root.addView(fileLabel,1,new LinearLayout.LayoutParams(-1,dp(28)));
             LinearLayout selector=row(); selector.setPadding(dp(8),dp(4),dp(8),0); root.addView(selector);
             for(View lens:lensButtons) selector.addView(lens,new LinearLayout.LayoutParams(0,dp(40),1));
-            LinearLayout transport=row(); transport.setPadding(dp(4),0,dp(8),dp(4)); root.addView(transport);
+            LinearLayout transport=row(); transport.setPadding(dp(4),0,dp(4),dp(4)); root.addView(transport);
             transport.addView(playButton,new LinearLayout.LayoutParams(dp(44),dp(48)));
-            transport.addView(timeCurrent,new LinearLayout.LayoutParams(dp(46),dp(44)));
+            transport.addView(timeCurrent,new LinearLayout.LayoutParams(dp(44),dp(44)));
             transport.addView(timeline,new LinearLayout.LayoutParams(0,dp(44),1));
-            transport.addView(timeTotal,new LinearLayout.LayoutParams(dp(46),dp(44)));
+            transport.addView(timeTotal,new LinearLayout.LayoutParams(dp(44),dp(44)));
+            transport.addView(speedButton,new LinearLayout.LayoutParams(dp(48),dp(44)));
         }
         root.requestApplyInsets();
     }
@@ -257,7 +272,7 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
         },()->{
             library=null;
             if(ready && !loading && !destroyed && foreground) {
-                if(wasPlaying) { cancelMultiFrame(true); player.start(); updatePlayButton(); }
+                if(wasPlaying) { cancelMultiFrame(true); startPlayback(); updatePlayButton(); }
                 else if(!video.superResActive) scheduleMultiFrame();
             }
         });
@@ -301,7 +316,7 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
         autoPlayOnPrepare=true;
         releasePlayer(); video.clearVideo();
         loading=true; busy.setVisibility(View.VISIBLE); empty.setVisibility(View.GONE);
-        openButton.setEnabled(false); settingsButton.setEnabled(false); timeline.setEnabled(false);
+        openButton.setEnabled(false); settingsButton.setEnabled(false); speedButton.setEnabled(false); timeline.setEnabled(false);
         status.setText("正在读取视频");
         final int importFps=fps;
         importer.execute(() -> {
@@ -326,7 +341,7 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
         });
     }
     private void finishImport() {
-        loading=false; busy.setVisibility(View.GONE); openButton.setEnabled(true); settingsButton.setEnabled(true);
+        loading=false; busy.setVisibility(View.GONE); openButton.setEnabled(true); settingsButton.setEnabled(true); speedButton.setEnabled(true);
     }
     @Override public void surfaceReady(Surface surface) {
         outputSurface=surface;
@@ -335,6 +350,7 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
     }
     private void startPlayer() {
         if(outputSurface==null || currentFile==null || loading || destroyed || player!=null) return;
+        appliedSpeed=1f;
         MediaPlayer next=new MediaPlayer(); player=next;
         try {
             next.setAudioAttributes(new AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_MEDIA)
@@ -351,7 +367,7 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
                 empty.setVisibility(View.GONE); updateFileLabel();
                 timeTotal.setText(formatTime(p.getDuration()));
                 if(resumePosition>0 && resumePosition<p.getDuration()) { video.notifySeek(); p.seekTo(resumePosition,MediaPlayer.SEEK_CLOSEST); }
-                if(foreground && autoPlayOnPrepare) p.start();
+                if(foreground && autoPlayOnPrepare) startPlayback();
                 else { resumeOnForeground=autoPlayOnPrepare; if(!autoPlayOnPrepare) scheduleMultiFrame(); }
                 updatePlayButton();
             });
@@ -372,9 +388,54 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
     }
     private void releasePlayer() {
         cancelMultiFrame(false);
-        ready=false; seeking=false;
+        ready=false; seeking=false; appliedSpeed=1f;
         if(player!=null) { player.release(); player=null; }
         if(playButton!=null) updatePlayButton();
+    }
+    private void startPlayback() {
+        if(!ready || player==null) return;
+        float speed=SPEED_VALUES[speedIndex];
+        if(!player.isPlaying()) player.start();
+        if(Math.abs(appliedSpeed-speed)>.001f || Math.abs(speed-1f)>.001f) applyPlaybackSpeed(player,speed);
+    }
+    private void applyPlaybackSpeed(MediaPlayer target,float speed) {
+        try {
+            target.setPlaybackParams(new PlaybackParams().setSpeed(speed));
+            appliedSpeed=speed;
+        } catch(RuntimeException error) {
+            String label=speedLabels[speedIndex];
+            Log.w("LeapVideo","Playback speed unsupported: "+label,error);
+            speedIndex=2; appliedSpeed=1f; updateSpeedButton(); saveSettings();
+            showError("不支持此倍速","当前视频或设备不支持 "+label+" 播放");
+        }
+    }
+    private static int speedIndexFor(float speed) {
+        int best=2; float bestDiff=Float.MAX_VALUE;
+        for(int i=0;i<SPEED_VALUES.length;i++) {
+            float diff=Math.abs(SPEED_VALUES[i]-speed);
+            if(diff<bestDiff) { bestDiff=diff; best=i; }
+        }
+        return bestDiff<.02f ? best : 2;
+    }
+    private void updateSpeedButton() {
+        if(speedButton==null) return;
+        speedButton.setText(speedLabels[speedIndex]);
+        speedButton.setTextColor(speedIndex==2 ? Color.WHITE : ACCENT);
+    }
+    private void speedMenu(View anchor) {
+        PopupMenu menu=new PopupMenu(this,anchor);
+        for(int i=0;i<SPEED_VALUES.length;i++) menu.getMenu().add(0,i,i,speedLabels[i]);
+        menu.getMenu().setGroupCheckable(0,true,true);
+        menu.getMenu().getItem(speedIndex).setChecked(true);
+        menu.setOnMenuItemClickListener(item -> {
+            int chosen=item.getItemId();
+            if(chosen>=0 && chosen<SPEED_VALUES.length) {
+                speedIndex=chosen; updateSpeedButton(); saveSettings();
+                if(ready && player!=null && player.isPlaying()) applyPlaybackSpeed(player,SPEED_VALUES[speedIndex]);
+            }
+            return true;
+        });
+        menu.show();
     }
     private void togglePlay() {
         if(!ready) return;
@@ -385,7 +446,7 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
         } else {
             cancelMultiFrame(true);
             if(player.getCurrentPosition()>=player.getDuration()-80) { video.notifySeek(); player.seekTo(0); }
-            player.start();
+            startPlayback();
             updatePlayButton();
         }
     }
@@ -459,6 +520,7 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
                 .putBoolean("multiFrameEnabled",video.multiFrameEnabled)
                 .putBoolean("aiEnabled",video.aiEnabled)
                 .putBoolean("preserveDetail",video.preserveDetail)
+                .putFloat("playbackSpeed",SPEED_VALUES[speedIndex])
                 .putFloat("detailStrength",video.detailStrength).putInt("projectionMode",video.projectionMode)
                 .remove("fillScreen").putBoolean("viewDefaultsV2",true).putBoolean("clarityV2",true);
         for(int i=0;i<4;i++) video.lenses[i].save(editor,i);
@@ -479,13 +541,13 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
         Switch preserve=new Switch(this); preserve.setText("原始细节优先"); preserve.setTextSize(14);
         preserve.setContentDescription("原始细节优先"); preserve.setChecked(video.preserveDetail);
         body.addView(preserve,new LinearLayout.LayoutParams(-1,dp(48)));
-        body.addView(text("直接校正原始解码画面，避免降噪和缩小处理损失细节。",12,0xFFABB5BD));
+        body.addView(text(getString(R.string.preserve_detail_note),12,0xFFABB5BD));
         Switch detail=new Switch(this); detail.setText("高清画面采样"); detail.setTextSize(14); detail.setChecked(video.detailEnabled);
         detail.setContentDescription("高清画面采样"); body.addView(detail,new LinearLayout.LayoutParams(-1,dp(48)));
         SeekBar strength=slider(body,"细节增强",0,100,video.detailStrength*100,1,v -> video.detailStrength=v/100,"%");
-        strength.setEnabled(video.detailEnabled && !video.preserveDetail);
+        strength.setEnabled(video.detailEnabled);
         Switch clarity=new Switch(this); clarity.setText("通透去灰增强"); clarity.setTextSize(14); clarity.setChecked(video.clarityEnabled);
-        clarity.setContentDescription("通透去灰增强"); clarity.setEnabled(video.detailEnabled && !video.preserveDetail);
+        clarity.setContentDescription("通透去灰增强"); clarity.setEnabled(video.detailEnabled);
         body.addView(clarity,new LinearLayout.LayoutParams(-1,dp(48)));
         clarity.setOnCheckedChangeListener((button,checked) -> {
             video.clarityEnabled=checked; video.requestRender(); saveSettings();
@@ -501,15 +563,13 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
         body.addView(text("暂停后处理当前取景；AI 可能重绘纹理和文字。",12,0xFFABB5BD));
         preserve.setOnCheckedChangeListener((button,checked) -> {
             video.preserveDetail=checked;
-            strength.setEnabled(video.detailEnabled && !checked);
-            clarity.setEnabled(video.detailEnabled && !checked);
             mfsr.setEnabled(video.detailEnabled && !checked);
             cancelMultiFrame(true);
             video.requestRender(); lensLabels.invalidate(); saveSettings();
         });
         detail.setOnCheckedChangeListener((button,checked) -> {
-            video.detailEnabled=checked; strength.setEnabled(checked && !video.preserveDetail);
-            clarity.setEnabled(checked && !video.preserveDetail); mfsr.setEnabled(checked && !video.preserveDetail);
+            video.detailEnabled=checked; strength.setEnabled(checked);
+            clarity.setEnabled(checked); mfsr.setEnabled(checked && !video.preserveDetail);
             if(checked && !video.superResActive) scheduleMultiFrame();
             video.requestRender(); lensLabels.invalidate(); saveSettings();
         });
@@ -611,7 +671,7 @@ public final class MainActivity extends Activity implements FisheyeView.Listener
     }
     @Override protected void onResume() {
         super.onResume(); foreground=true; video.onResume();
-        if(ready && resumeOnForeground) { cancelMultiFrame(true); player.start(); resumeOnForeground=false; updatePlayButton(); }
+        if(ready && resumeOnForeground) { cancelMultiFrame(true); startPlayback(); resumeOnForeground=false; updatePlayButton(); }
         else if(ready && !player.isPlaying()) scheduleMultiFrame();
     }
     @Override protected void onPause() {

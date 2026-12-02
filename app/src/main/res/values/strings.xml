@@ -1,6 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="paused_ai">暂停 AI 画质增强</string>
+    <string name="preserve_detail_note">直接校正原始解码画面，关闭降噪与 AI 重绘；单目放大保留无光晕锐化。</string>
+    <string-array name="speed_labels">
+        <item>0.5x</item>
+        <item>0.75x</item>
+        <item>1x</item>
+        <item>1.25x</item>
+        <item>1.5x</item>
+        <item>2.0x</item>
+    </string-array>
     <string name="video_metadata">%1$s  ·  %2$d×%3$d  ·  单目 %4$d×%5$d%6$s</string>
     <string name="video_fps">\u0020 ·  %1$d fps</string>
     <string name="lens_parameter">%1$s  %2$.1f%3$s</string>
